@@ -60,6 +60,3 @@ Security notes
 Secret-dependent math avoids branches and division. Buffers are wiped after use, though CPU registers and some stack data are not covered.
 The t test compares valid and corrupted ciphertexts. A result of |t| < 4.5 means no leak was detected, not that none exists.
 ML-KEM does not prove who you are talking to. A real system also needs authentication, such as ML-DSA signatures.
-Not yet built
-
-Communication between two boards.
