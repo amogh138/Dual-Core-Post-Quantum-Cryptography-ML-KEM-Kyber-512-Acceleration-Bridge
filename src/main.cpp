@@ -1,6 +1,5 @@
 #include <Arduino.h>
 #include <U8g2lib.h>
-#include <SPI.h>
 #include <math.h>
 #include "bootloader_random.h"
 extern "C" {
@@ -8,10 +7,10 @@ extern "C" {
 }
 
 
-enum { OLED_CLK = 18, OLED_MOSI = 11, OLED_CS = 5, OLED_DC = 17, OLED_RST = 16,
+enum { OLED_SDA = 8, OLED_SCL = 9,
        BTN_KEM = 4, BTN_DEC = 6, LED_OK = 2, LED_BUSY = 15, PROFILE = 12 };
 
-static U8G2_SH1106_128X64_NONAME_F_4W_HW_SPI oled(U8G2_R0, OLED_CS, OLED_DC, OLED_RST);
+static U8G2_SH1106_128X64_NONAME_F_HW_I2C oled(U8G2_R0, U8X8_PIN_NONE, OLED_SCL, OLED_SDA);
 static QueueHandle_t jobs;
 static SemaphoreHandle_t done;
 static volatile bool dual = true;
@@ -128,7 +127,6 @@ void setup() {
   Serial.begin(115200);
   pinMode(BTN_KEM, INPUT_PULLDOWN); pinMode(BTN_DEC, INPUT_PULLDOWN);
   pinMode(LED_OK, OUTPUT); pinMode(LED_BUSY, OUTPUT); pinMode(PROFILE, OUTPUT);
-  SPI.begin(OLED_CLK, -1, OLED_MOSI, OLED_CS);
   oled.begin(); oled.setFont(u8g2_font_6x12_tr);
   bootloader_random_enable();
   mlkem_init();
